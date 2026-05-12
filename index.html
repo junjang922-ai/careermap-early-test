@@ -25,6 +25,11 @@
         .border-yonsei-blue { border-color: var(--yonsei-blue); }
         .lang-btn.active { background-color: var(--yonsei-blue); color: white; }
 
+        .lang-btn {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
         .lang-en, .lang-ko {
             overflow-wrap: break-word;
             hyphens: none;
@@ -56,6 +61,8 @@
             text-align: center;
             font-weight: 900;
             transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+            user-select: none;
+            -webkit-user-select: none;
         }
 
         .cta-choice:hover {
@@ -99,6 +106,12 @@
                 linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.92)),
                 linear-gradient(135deg, rgba(20, 57, 104, 0.13), rgba(22, 163, 74, 0.1));
         }
+
+        .ui-no-select,
+        .ui-no-select * {
+            user-select: none;
+            -webkit-user-select: none;
+        }
     </style>
 </head>
 <body class="antialiased lang-en-mode">
@@ -134,7 +147,7 @@
             <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:py-20">
                 <div>
                     <div class="mb-5 inline-flex items-center rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.18em] text-yonsei-blue shadow-sm">
-                        <span class="lang-en">Free beta for Yonsei international students</span>
+                        <span class="lang-en">Free beta for Yonsei students</span>
                         <span class="lang-ko">연세대 외국인 유학생 무료 베타</span>
                     </div>
 
@@ -145,10 +158,10 @@
 
                     <p class="mt-6 max-w-2xl text-lg font-semibold leading-8 text-slate-700 sm:text-xl">
                         <span class="lang-en">
-                            CareerMap is a career platform for international students who want to work in Korea. Answer a short form and receive a personalized report on job readiness, visa-fit signals, and your next career steps.
+                            CareerMap helps international students find a clearer path to work in Korea. Answer a short form and get a personalized <span class="whitespace-nowrap">K-Job Fit</span> report with practical next steps.
                         </span>
                         <span class="lang-ko">
-                            커리어맵은 한국 취업을 희망하는 외국인 유학생을 위한 커리어 플랫폼입니다. 짧은 설문을 작성하면 취업 준비도, 비자 적합도, 다음 커리어 준비 방향을 담은 개인 맞춤형 리포트를 받을 수 있습니다.
+                            커리어맵은 외국인 유학생이 한국 취업 방향을 더 명확하게 찾도록 돕는 플랫폼입니다. 짧은 설문으로 개인 맞춤형 K-Job Fit 리포트를 받아보세요.
                         </span>
                     </p>
 
@@ -167,6 +180,25 @@
                         <span class="lang-en">No signup required. The forms open in Tally and take about 3–5 minutes.</span>
                         <span class="lang-ko">회원가입 없이 Tally 설문으로 이동하며, 작성에는 약 3~5분이 걸립니다.</span>
                     </p>
+
+                    <div class="trust-strip ui-no-select mt-5 grid gap-2 rounded-3xl border border-blue-100 bg-white/80 p-4 text-sm font-extrabold text-slate-800 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-600">✓</span>
+                            <span><span class="lang-en">Free beta for Yonsei students</span><span class="lang-ko">연세대 외국인 유학생 무료 베타</span></span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-600">✓</span>
+                            <span><span class="lang-en">Personalized <span class="whitespace-nowrap">K-Job Fit</span> report</span><span class="lang-ko">개인 맞춤형 K-Job Fit 리포트</span></span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-600">✓</span>
+                            <span><span class="lang-en">Career roadmap by email</span><span class="lang-ko">이메일로 커리어 로드맵 제공</span></span>
+                        </div>
+                        <div class="flex items-start gap-2">
+                            <span class="text-emerald-600">✓</span>
+                            <span><span class="lang-en">No company sharing without consent</span><span class="lang-ko">별도 동의 없이 기업 제공 없음</span></span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="lg:pl-8">
@@ -206,7 +238,7 @@
                                     <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
                                         <p class="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Resume</p>
                                         <p class="mt-2 font-black text-slate-900"><span class="lang-en">Resume Readiness</span><span class="lang-ko">이력서 준비도</span></p>
-                                        <p class="mt-1 text-sm text-slate-500"><span class="lang-en">Summary can improve</span><span class="lang-ko">요약 문장 개선 가능</span></p>
+                                        <p class="mt-1 text-sm text-slate-500"><span class="lang-en">Use stronger action verbs</span><span class="lang-ko">경험을 성과 중심으로 표현</span></p>
                                     </div>
                                     <div class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm">
                                         <p class="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Visa</p>
@@ -233,23 +265,6 @@
             </div>
         </section>
 
-        <section class="border-y border-slate-200 bg-white">
-            <div class="mx-auto grid max-w-7xl gap-3 px-5 py-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
-                <div class="rounded-2xl bg-slate-50 px-4 py-4">
-                    <p class="text-sm font-black text-slate-900"><span class="lang-en">Free beta for Yonsei international students</span><span class="lang-ko">연세대 외국인 유학생 무료 베타</span></p>
-                </div>
-                <div class="rounded-2xl bg-slate-50 px-4 py-4">
-                    <p class="text-sm font-black text-slate-900"><span class="lang-en">Personalized K-Job Fit Report</span><span class="lang-ko">개인 맞춤형 K-Job Fit 리포트</span></p>
-                </div>
-                <div class="rounded-2xl bg-slate-50 px-4 py-4">
-                    <p class="text-sm font-black text-slate-900"><span class="lang-en">Career roadmap by email</span><span class="lang-ko">이메일로 커리어 로드맵 제공</span></p>
-                </div>
-                <div class="rounded-2xl bg-slate-50 px-4 py-4">
-                    <p class="text-sm font-black text-slate-900"><span class="lang-en">No company sharing without consent</span><span class="lang-ko">별도 동의 없이 기업 제공 없음</span></p>
-                </div>
-            </div>
-        </section>
-
         <section class="bg-slate-50">
             <div class="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
                 <div class="mx-auto max-w-3xl text-center">
@@ -265,20 +280,20 @@
 
                 <div class="mt-10 grid gap-4 md:grid-cols-2">
                     <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-                        <p class="text-lg font-black text-slate-950"><span class="lang-en">Can I actually get a job in Korea?</span><span class="lang-ko">내가 한국에서 실제로 취업할 수 있을까?</span></p>
-                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Understand where you stand before spending months guessing.</span><span class="lang-ko">막연히 준비하기 전에 현재 위치를 먼저 확인합니다.</span></p>
+                        <p class="text-lg font-black text-slate-950"><span class="lang-en">Can I get a job in Korea?</span><span class="lang-ko">한국에서 취업할 수 있을까?</span></p>
+                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Check your current readiness.</span><span class="lang-ko">현재 준비도를 먼저 확인하세요.</span></p>
                     </div>
                     <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-                        <p class="text-lg font-black text-slate-950"><span class="lang-en">Which visa requirements should I prepare for?</span><span class="lang-ko">어떤 비자 요건을 미리 확인해야 할까?</span></p>
-                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Spot visa-related readiness questions early, before applications begin.</span><span class="lang-ko">지원 전에 비자 관련 준비 포인트를 미리 점검합니다.</span></p>
+                        <p class="text-lg font-black text-slate-950"><span class="lang-en">What visa steps should I prepare?</span><span class="lang-ko">어떤 비자를 준비해야 할까?</span></p>
+                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Know what to review before applying.</span><span class="lang-ko">지원 전 확인할 포인트를 정리합니다.</span></p>
                     </div>
                     <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-                        <p class="text-lg font-black text-slate-950"><span class="lang-en">What job fits my major and background?</span><span class="lang-ko">내 전공과 경험에는 어떤 직무가 맞을까?</span></p>
-                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Translate your background into clearer target roles and industries.</span><span class="lang-ko">전공과 경험을 더 명확한 희망 직무와 산업으로 연결합니다.</span></p>
+                        <p class="text-lg font-black text-slate-950"><span class="lang-en">What role fits me?</span><span class="lang-ko">나에게 맞는 직무는 뭘까?</span></p>
+                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Connect your major and experience to target roles.</span><span class="lang-ko">전공과 경험을 직무 방향으로 연결합니다.</span></p>
                     </div>
                     <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-                        <p class="text-lg font-black text-slate-950"><span class="lang-en">Where can I find companies hiring international students?</span><span class="lang-ko">외국인 유학생을 채용하는 기업은 어디서 찾을까?</span></p>
-                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Build a profile that can later connect with global-talent opportunities.</span><span class="lang-ko">향후 글로벌 인재 채용 기회와 연결될 수 있는 프로필을 준비합니다.</span></p>
+                        <p class="text-lg font-black text-slate-950"><span class="lang-en">Where should I start?</span><span class="lang-ko">어디서부터 시작해야 할까?</span></p>
+                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Get a clearer next step.</span><span class="lang-ko">다음 행동을 더 명확하게 제안합니다.</span></p>
                     </div>
                 </div>
             </div>
@@ -298,8 +313,8 @@
                         </h2>
                     </div>
                     <p class="max-w-xl text-sm leading-6 text-slate-600">
-                        <span class="lang-en">The updated form covers university status, major, graduation timing, visa status, language level, target role, industry, resume status, Korea job-application experience, and your biggest concern.</span>
-                        <span class="lang-ko">업데이트된 설문은 학교/소속, 전공, 졸업 예정 시기, 비자 상태, 언어 수준, 희망 직무, 희망 산업, 이력서 준비도, 한국 취업 지원 경험, 가장 큰 취업 고민을 확인합니다.</span>
+                        <span class="lang-en">Tell us your background, goals, and concerns. We’ll turn them into a practical <span class="whitespace-nowrap">K-Job</span> roadmap.</span>
+                        <span class="lang-ko">당신의 배경과 목표를 바탕으로 한국 취업 준비 방향을 더 명확하게 제안합니다.</span>
                     </p>
                 </div>
 
@@ -307,27 +322,27 @@
                     <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
                         <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-100 text-sm font-black text-yonsei-blue">01</span>
                         <h3 class="mt-5 text-xl font-black text-slate-950"><span class="lang-en">Korea Job Readiness</span><span class="lang-ko">한국 취업 준비도</span></h3>
-                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">See how ready you are for Korea-focused applications.</span><span class="lang-ko">한국 취업 지원을 기준으로 현재 준비 상태를 확인합니다.</span></p>
+                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">See where you stand now.</span><span class="lang-ko">현재 위치를 확인합니다.</span></p>
                     </div>
                     <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
                         <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-100 text-sm font-black text-emerald-700">02</span>
-                        <h3 class="mt-5 text-xl font-black text-slate-950"><span class="lang-en">Visa-Fit Checklist</span><span class="lang-ko">비자 적합도 체크</span></h3>
-                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Review key visa and hiring-readiness points related to your path.</span><span class="lang-ko">희망 진로와 관련된 비자 및 채용 준비 포인트를 점검합니다.</span></p>
+                        <h3 class="mt-5 text-xl font-black text-slate-950"><span class="lang-en">Visa Checklist</span><span class="lang-ko">비자 체크포인트</span></h3>
+                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Know what to review early.</span><span class="lang-ko">미리 확인할 항목을 정리합니다.</span></p>
                     </div>
                     <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
                         <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-sm font-black text-amber-700">03</span>
-                        <h3 class="mt-5 text-xl font-black text-slate-950"><span class="lang-en">Personalized Career Roadmap</span><span class="lang-ko">개인 맞춤형 커리어 로드맵</span></h3>
-                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Get next-step guidance based on your major and target role.</span><span class="lang-ko">전공과 희망 직무를 바탕으로 다음 준비 방향을 제안합니다.</span></p>
+                        <h3 class="mt-5 text-xl font-black text-slate-950"><span class="lang-en">Career Roadmap</span><span class="lang-ko">커리어 로드맵</span></h3>
+                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Get your next steps.</span><span class="lang-ko">다음 행동을 제안합니다.</span></p>
                     </div>
                     <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
                         <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-100 text-sm font-black text-rose-700">04</span>
-                        <h3 class="mt-5 text-xl font-black text-slate-950"><span class="lang-en">Resume Feedback Direction</span><span class="lang-ko">이력서 개선 방향</span></h3>
-                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Identify what to strengthen in your CV for Korean employers.</span><span class="lang-ko">국내 기업 관점에서 이력서 보완 방향을 확인합니다.</span></p>
+                        <h3 class="mt-5 text-xl font-black text-slate-950"><span class="lang-en">Resume Direction</span><span class="lang-ko">이력서 방향성</span></h3>
+                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Improve how your experience is presented.</span><span class="lang-ko">경험을 더 설득력 있게 정리합니다.</span></p>
                     </div>
                     <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 lg:col-span-2">
                         <span class="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-violet-100 text-sm font-black text-violet-700">05</span>
-                        <h3 class="mt-5 text-xl font-black text-slate-950"><span class="lang-en">Future Job Opportunity Updates</span><span class="lang-ko">향후 채용 기회 안내</span></h3>
-                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Get updates when relevant global-talent roles become available.</span><span class="lang-ko">외국인 유학생 대상 채용 기회가 생기면 추후 안내받을 수 있습니다.</span></p>
+                        <h3 class="mt-5 text-xl font-black text-slate-950"><span class="lang-en">Future Opportunities</span><span class="lang-ko">향후 채용 기회</span></h3>
+                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Stay connected for future matching.</span><span class="lang-ko">추후 매칭 가능성을 열어둡니다.</span></p>
                     </div>
                 </div>
             </div>
@@ -345,8 +360,8 @@
                         <span class="lang-ko">다음 준비 방향을 결정하는 핵심 신호를 확인하세요.</span>
                     </h2>
                     <p class="mt-5 text-base leading-7 text-slate-600">
-                        <span class="lang-en">Your final report will be personalized based on your academic background, visa status, language skills, target role, and biggest concerns.</span>
-                        <span class="lang-ko">실제 리포트는 학적 정보, 비자 상태, 언어 역량, 희망 직무, 가장 큰 취업 고민을 바탕으로 개인별 맞춤형으로 제공됩니다.</span>
+                        <span class="lang-en">Not a generic checklist. A report shaped by your profile.</span>
+                        <span class="lang-ko">일반적인 체크리스트가 아니라, 내 배경을 바탕으로 한 리포트입니다.</span>
                     </p>
                 </div>
 
@@ -378,7 +393,7 @@
                             <span class="text-xs font-black uppercase tracking-[0.16em] text-slate-400">Resume</span>
                             <div class="mt-2 flex items-center justify-between gap-3">
                                 <p class="font-black text-slate-950"><span class="lang-en">Resume Readiness</span><span class="lang-ko">이력서 준비도</span></p>
-                                <strong class="text-yonsei-blue"><span class="lang-en">Draft ready</span><span class="lang-ko">초안 준비됨</span></strong>
+                                <strong class="text-yonsei-blue"><span class="lang-en">Action verbs</span><span class="lang-ko">성과 중심 표현</span></strong>
                             </div>
                         </div>
                         <div class="rounded-2xl bg-slate-50 p-4">
@@ -423,7 +438,7 @@
                     <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                         <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-black text-yonsei-blue">1</span>
                         <h3 class="mt-5 text-lg font-black text-slate-950"><span class="lang-en">Fill out a 3–5 minute form</span><span class="lang-ko">3~5분 설문 작성</span></h3>
-                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Academic background, visa status, language level, target role, and biggest concern.</span><span class="lang-ko">학적 정보, 비자 상태, 언어 수준, 희망 직무, 가장 큰 취업 고민을 입력합니다.</span></p>
+                        <p class="mt-3 text-sm leading-6 text-slate-600"><span class="lang-en">Your background, goal, and biggest concern.</span><span class="lang-ko">배경, 목표, 가장 큰 고민을 입력합니다.</span></p>
                     </div>
                     <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                         <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 text-sm font-black text-yonsei-blue">2</span>
@@ -458,10 +473,10 @@
                         </h2>
                         <p class="mt-5 max-w-2xl text-base leading-7 text-blue-100">
                             <span class="lang-en">
-                                CareerMap connects international students with Korean companies hiring global talent. Start with a short form and receive your K-Job Fit roadmap by email.
+                                Your first step toward a clearer <span class="whitespace-nowrap">K-Job</span> direction. Start with the form and receive your roadmap by email.
                             </span>
                             <span class="lang-ko">
-                                커리어맵은 외국인 유학생과 글로벌 인재를 찾는 국내 기업을 연결합니다. 짧은 설문으로 시작하고 이메일로 K-Job Fit 로드맵을 받아보세요.
+                                나에게 맞는 한국 취업 방향을 먼저 확인하세요. 짧은 설문 후 이메일로 K-Job Fit 로드맵을 받아보세요.
                             </span>
                         </p>
                     </div>
